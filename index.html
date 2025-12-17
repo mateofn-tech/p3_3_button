@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>p5.js slider + botón</title>
+
+  <!-- p5 -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/addons/p5.dom.min.js"></script>
+
+  <style>
+    #canvasWrapper {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="canvasWrapper"></div>
+
+  <!-- Botón HTML -->
+  <button type="button" id="colorBtn">Click Me!</button>
+
+  <script>
+    let c = 50;        // tamaño inicial de la esfera
+    let cSlider;      // slider
+    let sphereColor;  // color de la esfera
+
+    function setup() {
+      let canvas = createCanvas(400, 400);
+      canvas.parent("canvasWrapper");
+
+      // Slider
+      cSlider = createSlider(10, 200, c);
+      cSlider.style('width', '200px');
+
+      // Color inicial
+      sphereColor = color(100, 150, 255);
+
+      // Botón HTML
+      let btn = select("#colorBtn");
+      btn.mousePressed(changeColor);
+    }
+
+    function draw() {
+      background(0);
+
+      // Actualizar tamaño desde el slider
+      c = cSlider.value();
+
+      fill(sphereColor);
+      noStroke();
+      circle(width / 2, height / 2, c);
+    }
+
+    // Función del botón
+    function changeColor() {
+      sphereColor = color(
+        random(255),
+        random(255),
+        random(255)
+      );
+    }
+  </script>
+
+</body>
+</html>
